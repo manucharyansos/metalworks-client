@@ -49,7 +49,7 @@
       </div>
     </fieldset>
     <p
-      v-if="!workers.length"
+      v-if="rosterLoaded && !workers.length"
       class="mt-2 text-sm font-semibold text-amber-700 dark:text-amber-300"
     >
       {{ c.noWorkers }}
@@ -105,6 +105,7 @@ export default {
   props: {
     step: { type: Object, required: true },
     workers: { type: Array, default: () => [] },
+    rosterLoaded: Boolean,
     disabled: Boolean,
   },
   data: () => ({
@@ -131,19 +132,19 @@ export default {
     // Helpers saved on the step who are no longer production staff. They
     // leave the team on the next save instead of blocking it.
     staleHelpers() {
-      if (!this.workers.length) return []
+      if (!this.rosterLoaded && !this.workers.length) return []
       return (this.step.helpers || []).filter(
         (helper) => !this.workerIds.has(Number(helper.id))
       )
     },
     staleOperator() {
       const id = Number(this.step.operator_id)
-      if (!id || !this.workers.length || this.workerIds.has(id)) return null
-      return this.step.operator || { id }
+      if (!id || (!this.rosterLoaded && !this.workers.length) || this.workerIds.has(id)) return null
+      return this.step.operator || { id, name: this.step.operator_name }
     },
     // What a save sends: the chosen helpers who are still production staff.
     keptHelpers() {
-      return this.workers.length
+      return this.rosterLoaded || this.workers.length
         ? this.helpers.filter((id) => this.workerIds.has(Number(id)))
         : [...this.helpers]
     },
