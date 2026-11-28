@@ -6,12 +6,12 @@ export const planningCopy = {
       'Ընտրեք աշխատանքի կատարողին և օգնականներին։ Նշանակումը վերաբերում է միայն այս աշխատանքին։ Նախ պահպանեք կազմը, ապա ամրագրեք ժամերը։',
     saveTeam: 'Պահպանել կազմը',
     teamSaved: 'Աշխատանքի կազմը պահպանվեց։',
-    noWorkers: 'Հասանելի արտադրական աշխատակից չկա։',
+    noWorkers: 'Այս արտադրամասին կցված աշխատակից չկա։',
     teamFailed: 'Չհաջողվեց պահպանել կազմը։',
     staleHelpers:
-      'Այլևս արտադրական աշխատակից չեն, պահպանելիս կհանվեն օգնականներից՝ {names}։',
+      'Այլևս այս արտադրամասին կցված չեն, պահպանելիս կհանվեն օգնականներից՝ {names}։',
     staleOperator:
-      'Ներկայիս կատարողը՝ {name}, այլևս արտադրական աշխատակից չէ։ Ընտրեք նոր կատարող։',
+      'Ներկայիս կատարողը՝ {name}, այլևս այս արտադրամասին կցված չէ։ Ընտրեք նոր կատարող։',
     helper: 'Օգնական',
     workshops: 'Իմ աշխատանքների արտադրամասերը',
 
@@ -74,12 +74,12 @@ export const planningCopy = {
       'Назначьте исполнителя и помощников только для этой работы. Сохраните состав перед бронированием времени.',
     saveTeam: 'Сохранить состав',
     teamSaved: 'Состав сохранён.',
-    noWorkers: 'Нет доступных производственных сотрудников.',
+    noWorkers: 'За этим цехом не закреплены сотрудники.',
     teamFailed: 'Не удалось сохранить состав.',
     staleHelpers:
-      'Больше не производственные сотрудники и при сохранении выйдут из помощников: {names}.',
+      'Больше не закреплены за этим цехом и при сохранении выйдут из помощников: {names}.',
     staleOperator:
-      'Текущий исполнитель, {name}, больше не производственный сотрудник. Выберите нового.',
+      'Текущий исполнитель, {name}, больше не закреплён за этим цехом. Выберите нового.',
     helper: 'Помощник',
     workshops: 'Цеха с моими заданиями',
 
@@ -142,12 +142,12 @@ export const planningCopy = {
       'Assign an operator and helpers to this task only. Save the team before reserving time.',
     saveTeam: 'Save team',
     teamSaved: 'Task team saved.',
-    noWorkers: 'No eligible production staff available.',
+    noWorkers: 'No employees assigned to this workshop.',
     teamFailed: 'Unable to save task team.',
     staleHelpers:
-      'No longer production staff, so they leave the helpers when you save: {names}.',
+      'No longer assigned to this workshop, so they leave the helpers when you save: {names}.',
     staleOperator:
-      'The current operator, {name}, is no longer production staff. Choose a new one.',
+      'The current operator, {name}, is no longer assigned to this workshop. Choose a new one.',
     helper: 'Helper',
     workshops: 'Workshops with my tasks',
 

@@ -741,7 +741,8 @@
             :key="selectedStage.id"
             class="w-full"
             :step="selectedStage"
-            :workers="data.workers || []"
+            :workers="selectedStageWorkers"
+            roster-loaded
             :disabled="busy || loading"
             @saved="teamSaved"
             @dirty="teamDirty = $event"
@@ -1174,6 +1175,11 @@ export default {
       return this.editableTasks.find(
         (t) => Number(t.id) === Number(this.booking.factory_order_id)
       )
+    },
+    selectedStageWorkers() {
+      return this.data.factories.find(
+        (factory) => Number(factory.id) === Number(this.selectedStage?.factory_id)
+      )?.operators || []
     },
     slotTitleId() {
       return `calendar-slot-${this.uid}`
