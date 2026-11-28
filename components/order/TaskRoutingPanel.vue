@@ -106,7 +106,7 @@
       <TaskTeamEditor
         v-else
         :step="step"
-        :workers="workload?.workers || []"
+        :workers="operatorsFor(step.factory_id)"
         :disabled="loading || saving"
         @saved="handleSettingsUpdated"
       />

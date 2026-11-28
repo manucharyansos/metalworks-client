@@ -741,7 +741,7 @@
             :key="selectedStage.id"
             class="w-full"
             :step="selectedStage"
-            :workers="data.workers || []"
+            :workers="(data.factories || []).find(f => Number(f.id) === Number(selectedStage.factory_id))?.operators || []"
             :disabled="busy || loading"
             @saved="teamSaved"
             @dirty="teamDirty = $event"

@@ -92,7 +92,7 @@
     <button
       type="button"
       class="app-button-primary mt-4 !rounded-xl !py-2.5"
-      :disabled="busy || disabled || !operator || !changed"
+      :disabled="busy || disabled || !workerIds.has(Number(operator)) || !changed"
       @click="save"
     >
       {{ c.saveTeam }}
@@ -145,7 +145,7 @@ export default {
     keptHelpers() {
       return this.workers.length
         ? this.helpers.filter((id) => this.workerIds.has(Number(id)))
-        : this.helpers
+        : [...this.helpers]
     },
     changed() {
       return (
@@ -181,7 +181,7 @@ export default {
   },
   methods: {
     async save() {
-      if (this.busy || !this.changed) return
+      if (this.busy || !this.workerIds.has(Number(this.operator)) || !this.changed) return
       const serial = ++this.serial
       this.busy = true
       this.error = ''
