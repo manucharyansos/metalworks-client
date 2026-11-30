@@ -64,6 +64,7 @@
             ref="body"
             class="work-modal__body space-y-5 bg-slate-50/60 dark:bg-slate-950/30"
           >
+            <RouteProgress :order="order" detailed class="work-card work-section" />
             <section class="work-card work-section">
               <div class="grid gap-3 sm:grid-cols-3">
                 <div class="work-info">

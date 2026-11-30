@@ -56,6 +56,7 @@
 
     <div class="work-modal__body custom-scroll">
       <div class="mx-auto max-w-6xl space-y-5">
+        <RouteProgress :order="localOrder" detailed class="work-card p-4" />
         <!-- The number and code are in the header; these are what changes. -->
         <section class="grid gap-3 sm:grid-cols-2">
           <div

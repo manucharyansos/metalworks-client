@@ -171,3 +171,23 @@ test('the route editor offers the other workshops and lets only stages without f
   assert.equal(saved.overallDate, '2026-11-20')
   saved.$destroy()
 })
+
+test('route progress follows concurrent jobs, prerequisites and engineer approval', () => {
+  const task = Vue.observable(order())
+  const [laser, bend, powder] = task.factory_orders
+  laser.status = 'accepted'
+  bend.is_blocked = true
+  const view = component('components/RouteProgress.vue', { order: task })
+  assert.deepEqual(view.visibleStages.map(row => row.state), ['active', 'ready'])
+  laser.status = 'finished'
+  Vue.set(laser, 'confirmation_required', true)
+  Vue.set(laser, 'awaiting_engineer_confirmation', true)
+  assert.equal(view.stages[0].state, 'review')
+  assert.equal(view.done, 0)
+  Vue.set(laser, 'engineer_confirmation_at', '2026-11-30')
+  laser.awaiting_engineer_confirmation = false
+  bend.is_blocked = false
+  powder.status = 'canceled'
+  assert.equal(view.done, 1)
+  assert.deepEqual(view.visibleStages.map(row => row.step.id), [bend.id])
+})

@@ -33,6 +33,7 @@
         ><span>{{ customerName }}</span>
       </p>
     </header>
+    <RouteProgress :order="order" />
     <p class="work-task-card__description" :title="order.description">
       {{ order.description || '—' }}
     </p>

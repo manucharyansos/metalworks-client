@@ -390,6 +390,7 @@
                     </div>
                   </td>
                   <td class="px-4 py-4">
+                    <RouteProgress :order="order" />
                     <span class="flex flex-col items-start gap-1.5">
                       <span
                         class="status-badge"
@@ -457,6 +458,7 @@
                     }}</span
                   >
                 </span>
+                <RouteProgress :order="order" />
                 <span
                   class="mt-2 block break-words text-sm font-semibold text-slate-700 dark:text-slate-200"
                   >{{ customer(order) || '—' }}</span

@@ -72,7 +72,7 @@
                   <td class="px-4 py-4 text-xs text-slate-500 dark:text-slate-400">{{ order.prefix_code?.code || '—' }}</td>
                   <td class="max-w-xs px-4 py-4 text-xs font-semibold text-slate-700 dark:text-slate-200"><span class="block truncate">{{ order.name || '—' }}</span></td>
                   <td class="px-4 py-4 text-xs text-slate-500 dark:text-slate-400">{{ formatDate(order.dates?.finish_date) }}</td>
-                  <td class="px-4 py-4"><span class="rounded-full px-2.5 py-1 text-[10px] font-bold" :class="statusClass(order.status)">{{ statusLabel(order.status) }}</span></td>
+                  <td class="px-4 py-4"><span class="rounded-full px-2.5 py-1 text-[10px] font-bold" :class="statusClass(order.status)">{{ statusLabel(order.status) }}</span><RouteProgress :order="order" detailed /></td>
                 </tr>
               </tbody>
             </table>
@@ -84,6 +84,7 @@
                 <div class="min-w-0"><p class="text-xs font-black text-slate-900 dark:text-white">{{ order.order_number?.number || `#${order.id}` }}</p><p class="mt-1 truncate text-sm font-semibold text-slate-700 dark:text-slate-200">{{ order.name || '—' }}</p></div>
                 <span class="rounded-full px-2 py-1 text-[9px] font-bold" :class="statusClass(order.status)">{{ statusLabel(order.status) }}</span>
               </div>
+              <RouteProgress :order="order" detailed />
               <div class="mt-3 grid grid-cols-2 gap-2 text-[10px] text-slate-500 dark:text-slate-400"><span>Կոդ՝ {{ order.prefix_code?.code || '—' }}</span><span class="text-right">{{ formatDate(order.dates?.finish_date) }}</span></div>
             </article>
           </div>
