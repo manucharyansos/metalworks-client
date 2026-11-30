@@ -7,6 +7,23 @@ export function dependencyIds(step) {
     .filter((id, index, all) => all.indexOf(id) === index)
 }
 
+// Use the saved sequence, including position zero. Older tasks without a
+// sequence can still be displayed in dependency order.
+export function displayRouteSteps(steps) {
+  const positioned = steps.filter(step => step.route_position != null)
+    .sort((a, b) => a.route_position - b.route_position || a.id - b.id)
+  const pending = steps.filter(step => step.route_position == null)
+  const ordered = [...positioned]
+  while (pending.length) {
+    const index = pending.findIndex(step =>
+      dependencyIds(step).every(id => !pending.some(row => Number(row.id) === id))
+    )
+    if (index < 0) return [...ordered, ...pending]
+    ordered.push(pending.splice(index, 1)[0])
+  }
+  return ordered
+}
+
 export function routeSnapshot(steps = []) {
   const rows = [...steps].sort(
     (a, b) => (a.route_position || 0) - (b.route_position || 0) || a.id - b.id

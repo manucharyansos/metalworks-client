@@ -191,3 +191,10 @@ test('route progress follows concurrent jobs, prerequisites and engineer approva
   assert.equal(view.done, 1)
   assert.deepEqual(view.visibleStages.map(row => row.step.id), [bend.id])
 })
+
+test('route display keeps saved positions across status changes and orders older jobs by prerequisites', () => {
+  const original = [{ id: 5, route_position: null, depends_on_id: 7 }, { id: 3, route_position: 2 },
+    { id: 9, route_position: 0, status: 'finished' }, { id: 7, route_position: null }]
+  assert.deepEqual(route.displayRouteSteps(original).map(step => step.id), [9, 3, 7, 5])
+  assert.deepEqual(original.map(step => step.id), [5, 3, 9, 7])
+})

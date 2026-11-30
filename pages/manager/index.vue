@@ -64,7 +64,7 @@
           <div class="hidden overflow-x-auto md:block">
             <table class="w-full min-w-[820px] text-left">
               <thead class="bg-slate-50/80 text-[10px] font-black uppercase tracking-[0.12em] text-slate-400 dark:bg-slate-950/40">
-                <tr><th class="px-6 py-3.5">Առաջադրանք</th><th class="px-4 py-3.5">Կոդ</th><th class="px-4 py-3.5">Անվանում</th><th class="px-4 py-3.5">Ժամկետ</th><th class="px-4 py-3.5">Կարգավիճակ</th></tr>
+                <tr><th class="px-6 py-3.5">Առաջադրանք</th><th class="px-4 py-3.5">Կոդ</th><th class="px-4 py-3.5">Անվանում</th><th class="px-4 py-3.5">Ժամկետ</th><th class="px-4 py-3.5">Կարգավիճակ</th><th class="px-4 py-3.5">{{ routeTitle }}</th></tr>
               </thead>
               <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
                 <tr v-for="order in searchFilter" :key="order.id" class="transition hover:bg-slate-50/70 dark:hover:bg-slate-950/30">
@@ -72,7 +72,8 @@
                   <td class="px-4 py-4 text-xs text-slate-500 dark:text-slate-400">{{ order.prefix_code?.code || '—' }}</td>
                   <td class="max-w-xs px-4 py-4 text-xs font-semibold text-slate-700 dark:text-slate-200"><span class="block truncate">{{ order.name || '—' }}</span></td>
                   <td class="px-4 py-4 text-xs text-slate-500 dark:text-slate-400">{{ formatDate(order.dates?.finish_date) }}</td>
-                  <td class="px-4 py-4"><span class="rounded-full px-2.5 py-1 text-[10px] font-bold" :class="statusClass(order.status)">{{ statusLabel(order.status) }}</span><RouteProgress :order="order" detailed /></td>
+                  <td class="px-4 py-4"><span class="rounded-full px-2.5 py-1 text-[10px] font-bold" :class="statusClass(order.status)">{{ statusLabel(order.status) }}</span></td>
+                  <td class="min-w-[290px] px-4 py-3"><RouteProgress :order="order" detailed /></td>
                 </tr>
               </tbody>
             </table>
@@ -96,6 +97,7 @@
 </template>
 
 <script>
+import { routeCopy } from '@/utils/production-route'
 import { mapActions, mapGetters } from 'vuex'
 
 export default {
@@ -110,6 +112,7 @@ export default {
     ...mapGetters('orders', ['orders']),
     ...mapGetters('materials', ['getMaterials']),
     ...mapGetters('workers', ['getWorkers']),
+    routeTitle() { return (routeCopy[this.$i18n?.locale] || routeCopy.hy).title },
     allOrders() {
       return this.orders || []
     },
