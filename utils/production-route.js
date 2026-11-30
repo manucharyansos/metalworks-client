@@ -125,24 +125,33 @@ export function routeHasCycle(plan) {
 export function routeFromFilePlans(files = [], factories = [], routing = []) {
   const graph = new Map(factories.map((factory) => [Number(factory.id), []]))
   const ordered = []
-  let hasPlan = false
   for (const file of files) {
-    if (!Array.isArray(file.production_factory_ids) || file.is_reference_file)
-      continue
-    hasPlan = true
+    if (file.is_reference_file) continue
     const targets =
       routing.find((row) => Number(row.file_id) === Number(file.id))
         ?.factory_ids || []
     const path = [
-      ...new Set([...file.production_factory_ids, ...targets].map(Number)),
+      ...new Set([...(file.production_factory_ids || []), ...targets].map(Number)),
     ].filter((id) => targets.includes(id) && graph.has(id))
     path.forEach((id, index) => {
       if (!ordered.includes(id)) ordered.push(id)
       if (index) graph.get(id).push(path[index - 1])
     })
   }
-  if (!hasPlan) return { mode: 'parallel', stages: [] }
   for (const id of graph.keys()) if (!ordered.includes(id)) ordered.push(id)
+  // Merge the file paths without moving a workshop ahead of a prerequisite.
+  // Keep first appearance as the tie-breaker between independent workshops.
+  const remaining = [...ordered]
+  const sequence = []
+  while (remaining.length) {
+    const index = remaining.findIndex(id => graph.get(id).every(previous => sequence.includes(previous)))
+    if (index < 0) break
+    sequence.push(remaining.splice(index, 1)[0])
+  }
+  if (!remaining.length) {
+    return normalizeRoute({ mode: 'sequential', stages: sequence.map(factory_id => ({ factory_id })) }, factories)
+  }
+  // Show the conflicting paths so the engineer can resolve them in the editor.
   return {
     mode: 'custom',
     stages: ordered.map((id) => ({

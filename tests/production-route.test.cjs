@@ -17,17 +17,19 @@ function load(name) {
 }
 const route = load('utils/production-route.js')
 
-test('file defaults preserve independent production paths and explicit task overrides', () => {
+test('default route sequences every workshop while respecting every saved file path', () => {
   const workshops = [{ id: 1 }, { id: 2 }, { id: 3 }, { id: 4 }]
   const files = [{ id: 10, production_factory_ids: [1, 2, 4] }, { id: 11, production_factory_ids: [3, 4] }]
   const routing = [{ file_id: 10, factory_ids: [1, 2, 4] }, { file_id: 11, factory_ids: [3, 4] }]
   const plan = route.routeFromFilePlans(files, workshops, routing)
   assert.equal(route.routeHasCycle(plan), false)
   assert.deepEqual(plan.stages.find(row => row.factory_id === 2).predecessor_factory_ids, [1])
-  assert.deepEqual(plan.stages.find(row => row.factory_id === 4).predecessor_factory_ids, [2, 3])
+  assert.equal(plan.mode, 'sequential')
+  assert.deepEqual(plan.stages.map(row => row.factory_id), [1, 2, 3, 4])
+  assert.deepEqual(plan.stages.map(row => row.predecessor_factory_ids), [[], [1], [2], [3]])
   const changed = route.routeFromFilePlans(files, workshops, [{ file_id: 10, factory_ids: [4] }, { file_id: 11, factory_ids: [3, 4] }])
-  assert.deepEqual(changed.stages.find(row => row.factory_id === 4).predecessor_factory_ids, [3])
-  assert.equal(route.routeFromFilePlans([{ id: 9 }], workshops, []).mode, 'parallel', 'legacy defaults retain their previous behavior')
+  assert.ok(changed.stages.findIndex(row => row.factory_id === 3) < changed.stages.findIndex(row => row.factory_id === 4))
+  assert.deepEqual(route.routeFromFilePlans([{ id: 9 }], workshops, []).stages.map(row => row.predecessor_factory_ids), [[], [1], [2], [3]])
 })
 const factories = [{ id: 1, name: 'Laser' }, { id: 2, name: 'Bend' }, { id: 3, name: 'Powder' }]
 const steps = () => factories.map((factory, index) => ({ id: index + 10, factory_id: factory.id, factory, status: 'pending', route_position: index, predecessor_ids: index ? [index + 9] : [], deadline: null }))
