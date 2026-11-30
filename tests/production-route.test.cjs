@@ -173,7 +173,7 @@ test('the route editor offers the other workshops and lets only stages without f
 })
 
 test('route progress follows concurrent jobs, prerequisites and engineer approval', () => {
-  const task = order()
+  const task = Vue.observable(order())
   const [laser, bend, powder] = task.factory_orders
   laser.status = 'accepted'
   bend.is_blocked = true
