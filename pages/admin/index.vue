@@ -584,6 +584,7 @@
                     </p>
                   </td>
                   <td class="px-4 py-4">
+                    <RouteProgress :order="order" />
                     <div class="flex max-w-[290px] flex-wrap gap-1.5">
                       <span
                         v-for="fo in workshopSteps(order)"
