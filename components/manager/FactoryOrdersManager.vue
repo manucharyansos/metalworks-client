@@ -261,6 +261,7 @@
         >
           ✕
         </button>
+        <RouteProgress :order="selectedOrder" detailed class="work-card mb-5 p-4" />
         <TaskRoutingPanel
           :order="selectedOrder"
           class="mb-5"
