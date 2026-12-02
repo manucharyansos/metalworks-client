@@ -7,7 +7,7 @@ import { ANGLES, COUNTS } from '@/utils/part-templates'
 const copy = {
   hy: {
     title: 'Դետալ ձևանմուշից',
-    lead: 'Ընտրեք պատրաստի ձև և մուտքագրեք չափերը։ DXF գծագիրը կստեղծվի ավտոմատ, իսկ գինը կհաշվվի անմիջապես՝ ինչպես վերբեռնված գծագրի դեպքում։',
+    lead: 'Ընտրեք ձևանմուշ և մուտքագրեք չափերը։ DXF գծագիրը կստեղծվի ավտոմատ։ Եթե ընտրված տարբերակի համար հասանելի է նախնական գին, այն կերևա հայտում։',
     search: 'Որոնել ձևանմուշ',
     nothing: 'Այդպիսի ձևանմուշ չգտնվեց։',
     back: 'Բոլոր ձևանմուշները',
@@ -175,7 +175,7 @@ const copy = {
   },
   ru: {
     title: 'Деталь по шаблону',
-    lead: 'Выберите готовую форму и введите размеры. Чертёж DXF создастся автоматически, а цена посчитается сразу — как для загруженного чертежа.',
+    lead: 'Выберите шаблон и введите размеры. Чертёж DXF будет создан автоматически. Если для выбранных параметров доступна предварительная цена, она появится в заявке.',
     search: 'Поиск шаблона',
     nothing: 'Такой шаблон не найден.',
     back: 'Все шаблоны',
@@ -348,7 +348,7 @@ const copy = {
   },
   en: {
     title: 'Part from a template',
-    lead: 'Pick a ready-made shape and enter its dimensions. The DXF drawing is created for you and priced right away, just like an uploaded drawing.',
+    lead: 'Choose a template and enter its dimensions. The DXF drawing is generated automatically. An estimate will appear in the request if pricing is available for your selection.',
     search: 'Search templates',
     nothing: 'No template matches.',
     back: 'All templates',
