@@ -37,7 +37,7 @@ const copy = {
       ROLL: 'Վալցում',
     },
     reasons: {
-      disabled: 'Գինը կհաշվի մենեջերը։',
+      disabled: 'Ավտոմատ գնագոյացումն անջատված է։ Գինը կհաշվի մենեջերը։',
       drawing:
         'Ավտոմատ գինը հաշվվում է DXF գծագրով։ Այս ֆայլի գինը կհաշվի մենեջերը։',
       material: 'Ընտրեք նյութն ու հաստությունը ցանկից՝ գինը տեսնելու համար։',
@@ -49,7 +49,7 @@ const copy = {
     },
     create: {
       title: 'Նոր հայտ',
-      lead: 'Վերբեռնեք գծագրերը, ընտրեք նյութը, հաստությունը և ծառայությունները։ DXF-ի համար գինը կհաշվվի անմիջապես։',
+      lead: 'Վերբեռնեք գծագրերը, ընտրեք նյութը, հաստությունը և ծառայությունները։ Եթե ընտրված տարբերակի համար հասանելի է ավտոմատ հաշվարկ, կտեսնեք նախնական գինը։ Մյուս դեպքերում գինը կհաշվի մենեջերը։',
       drop: 'Քաշեք ֆայլերն այստեղ',
       or: 'կամ',
       browse: 'Ընտրել ֆայլեր',
@@ -207,7 +207,7 @@ const copy = {
       ROLL: 'Вальцовка',
     },
     reasons: {
-      disabled: 'Цену рассчитает менеджер.',
+      disabled: 'Автоматический расчёт отключён. Цену рассчитает менеджер.',
       drawing:
         'Автоматическая цена считается по чертежу DXF. Цену этого файла рассчитает менеджер.',
       material: 'Выберите материал и толщину из списка, чтобы увидеть цену.',
@@ -219,7 +219,7 @@ const copy = {
     },
     create: {
       title: 'Новая заявка',
-      lead: 'Загрузите чертежи, выберите материал, толщину и услуги. Для DXF цена рассчитывается сразу.',
+      lead: 'Загрузите чертежи и выберите материал, толщину и услуги. Если для них доступен автоматический расчёт, вы увидите предварительную цену. В остальных случаях цену рассчитает менеджер.',
       drop: 'Перетащите файлы сюда',
       or: 'или',
       browse: 'Выбрать файлы',
@@ -376,7 +376,7 @@ const copy = {
       ROLL: 'Rolling',
     },
     reasons: {
-      disabled: 'A manager will price it.',
+      disabled: 'Automatic pricing is turned off. A manager will price it.',
       drawing:
         'Instant prices come from DXF drawings. A manager will price this file.',
       material:
@@ -389,7 +389,7 @@ const copy = {
     },
     create: {
       title: 'New request',
-      lead: 'Upload your drawings and pick the material, thickness and services. DXF drawings are priced instantly.',
+      lead: 'Upload your drawings and select the material, thickness and services. You’ll see an estimate if automatic pricing is available for your selection. Otherwise, a manager will price it.',
       drop: 'Drop files here',
       or: 'or',
       browse: 'Browse files',
