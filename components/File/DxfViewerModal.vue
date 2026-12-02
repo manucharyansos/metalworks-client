@@ -26,7 +26,8 @@
       </svg>
     </button>
 
-    <canvas ref="canvas" class="w-full h-full block"></canvas>
+    <canvas ref="canvas" class="relative w-full h-full block"></canvas>
+    <div ref="vectorLayer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
 
     <div
       v-if="showLaserInfo && (laserLengthMmRounded > 0 || drawingSizeText)"
@@ -83,6 +84,7 @@
 
 <script>
 import * as THREE from 'three'
+import { SVGRenderer } from 'three/examples/jsm/renderers/SVGRenderer.js'
 import DxfParser from 'dxf-parser'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import FileProductionAttributes from '@/components/File/FileProductionAttributes.vue'
@@ -304,13 +306,22 @@ export default {
       this.camera = new THREE.PerspectiveCamera(60, w / h, 0.1, 50000)
       this.camera.position.set(0, 0, 500)
 
-      this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true })
-      this.renderer.setClearColor(0xffffff, 1)
-      this.renderer.setPixelRatio(window.devicePixelRatio || 1)
+      let vectorMode = false
+      try {
+        this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true })
+      } catch (error) {
+        if (!/webgl|context/i.test(error.message)) throw error
+        // Keep the same scene, camera, and pointer controls without a GPU.
+        this.renderer = new SVGRenderer()
+        this.$refs.vectorLayer.appendChild(this.renderer.domElement)
+        vectorMode = true
+      }
+      this.renderer.setClearColor(new THREE.Color(0xffffff), 1)
+      this.renderer.setPixelRatio?.(window.devicePixelRatio || 1)
       this.renderer.setSize(w, h, false)
 
       this.controls = new OrbitControls(this.camera, canvas)
-      this.controls.enableDamping = true
+      this.controls.enableDamping = !vectorMode
       this.controls.dampingFactor = 0.08
 
       this.scene.add(new THREE.AmbientLight(0xffffff, 1))
@@ -322,7 +333,16 @@ export default {
         this.controls.update()
         this.renderer.render(this.scene, this.camera)
       }
-      animate()
+      if (vectorMode) {
+        this.controls.addEventListener('change', this.renderVector)
+      } else {
+        animate()
+      }
+    },
+
+    renderVector() {
+      if (this.renderer && this.scene && this.camera)
+        this.renderer.render(this.scene, this.camera)
     },
 
     onResize() {
@@ -334,6 +354,7 @@ export default {
       this.camera.aspect = w / h
       this.camera.updateProjectionMatrix()
       this.renderer.setSize(w, h, false)
+      if (this.$refs.vectorLayer.childElementCount) this.renderVector()
     },
 
     cleanupThree() {
@@ -342,6 +363,8 @@ export default {
         this.raf = null
       }
 
+      this.controls?.removeEventListener('change', this.renderVector)
+      this.$refs.vectorLayer?.replaceChildren()
       this.controls?.dispose?.()
       this.renderer?.dispose?.()
 
@@ -378,7 +401,6 @@ export default {
         this.cleanupThree()
         await this.$nextTick()
         if (!current()) return
-        this.initThree()
         this.laserLengthMm = 0
 
         const response = await this.$axios.get(secureUrl, {
@@ -573,6 +595,7 @@ export default {
           this.camera.lookAt(0, 0, 0)
           this.controls?.target?.set(0, 0, 0)
           this.controls?.update?.()
+          if (this.$refs.vectorLayer.childElementCount) this.renderVector()
         } else {
           this.error = this.t.emptyDrawing
         }
