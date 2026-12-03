@@ -7,7 +7,7 @@
       <h3 class="break-words text-sm font-semibold">{{ company.name }}</h3>
       <p v-if="String(company.id) === String(currentCompanyId)" class="mt-1 pl-6 text-xs text-slate-500">{{ t.current }}</p>
       <p v-else-if="row(company.id).read_only" class="mt-2 text-xs text-slate-500">{{ copy.protected }}</p>
-      <StaffAssignmentsEditor v-else-if="row(company.id).enabled" class="mt-3" :value="assignmentRows(row(company.id).assignments, row(company.id).role_id, row(company.id).factory_id)" :roles="roles" :factories="company.factories" :role-names="roleNames" :disabled="disabled" :id-prefix="'worker-company-' + company.id" @input="setAssignments(company.id, $event)" />
+      <StaffAssignmentsEditor v-else-if="row(company.id).enabled" class="mt-3" :value="assignmentRows(row(company.id).assignments, row(company.id).role_id, row(company.id).factory_id)" :roles="roles" :positions="company.positions" :factories="company.factories" :role-names="roleNames" :disabled="disabled" :id-prefix="'worker-company-' + company.id" @input="setAssignments(company.id, $event)" />
     </div>
   </fieldset>
 </template>

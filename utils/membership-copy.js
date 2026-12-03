@@ -140,6 +140,7 @@ export function changedCompanyAccess(rows, originals) {
     (
       row.assignments || [{ role_id: row.role_id, factory_id: row.factory_id }]
     ).map((item) => ({
+      ...(item.position_id !== undefined ? { position_id: Number(item.position_id) || null } : {}),
       role_id: Number(item.role_id) || null,
       factory_id: Number(item.factory_id) || null,
     }))

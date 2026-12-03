@@ -7,7 +7,7 @@
       <p v-else-if="loadError" class="mt-6 text-sm text-rose-600" role="alert">{{ loadError }} <button type="button" class="font-bold underline" @click="load">{{ copy.retry }}</button></p>
       <form v-else class="mt-6 space-y-4" novalidate @submit.prevent="save">
         <p v-if="readOnly" class="text-sm text-slate-500">{{ copy.protected }}</p>
-        <StaffAssignmentsEditor v-model="assignments" :roles="roles" :factories="factories" :role-names="roleNames" :disabled="busy || readOnly" id-prefix="staff" />
+        <StaffAssignmentsEditor v-model="assignments" :roles="roles" :positions="positions" :factories="factories" :role-names="roleNames" :disabled="busy || readOnly" id-prefix="staff" />
         <p v-if="saveError" class="text-sm text-rose-600" role="alert">{{ saveError }}</p>
         <div class="flex flex-wrap justify-end gap-2"><button type="button" class="app-button-secondary" :disabled="busy" @click="close">{{ copy.cancel }}</button><button v-if="!readOnly" type="submit" class="app-button-primary" :disabled="busy">{{ busy ? copy.loading : copy.save }}</button></div>
       </form>
@@ -22,7 +22,7 @@ import { membershipCopy } from '~/utils/membership-copy'
 export default {
   components: { StaffAssignmentsEditor },
   props: { user: { type: Object, required: true } },
-  data() { return { assignments: [], roles: [], factories: [], loading: true, loadError: '', saveError: '', busy: false, readOnly: false, sequence: 0, returnFocus: null, previousOverflow: '' } },
+  data() { return { assignments: [], positions: [], roles: [], factories: [], loading: true, loadError: '', saveError: '', busy: false, readOnly: false, sequence: 0, returnFocus: null, previousOverflow: '' } },
   computed: { copy() { return staffAccessCopy(this.$i18n?.locale) }, roleNames() { return membershipCopy(this.$i18n?.locale).roles } },
   mounted() { this.returnFocus = document.activeElement; this.previousOverflow = document.body.style.overflow; document.body.style.overflow = 'hidden'; this.$refs.dialog.focus(); this.load() },
   beforeDestroy() { this.sequence++; document.body.style.overflow = this.previousOverflow; this.returnFocus?.focus() },
@@ -39,7 +39,7 @@ export default {
       try {
         const response = await this.$axios.$get(`/api/staff-assignments/${this.user.id}`, { timeout: 15000 })
         if (sequence !== this.sequence) return
-        this.roles = response.roles || []; this.factories = response.factories || []; this.readOnly = Boolean(response.read_only)
+        this.positions = response.positions || []; this.roles = response.roles || []; this.factories = response.factories || []; this.readOnly = Boolean(response.read_only)
         this.assignments = assignmentRows(response.assignments)
       } catch (_) { if (sequence === this.sequence) this.loadError = this.copy.failed }
       finally { if (sequence === this.sequence) this.loading = false }

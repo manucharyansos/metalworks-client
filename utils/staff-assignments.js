@@ -5,6 +5,7 @@ export function assignmentRows(assignments, roleId, factoryId) {
     ? assignments
     : [{ role_id: roleId || '', factory_id: factoryId || null }]
   return rows.map((row) => ({
+    ...(row.position_id !== undefined ? { position_id: Number(row.position_id) || null } : {}),
     role_id: Number(row.role_id) || '',
     factory_id: Number(row.factory_id) || null,
   }))
@@ -31,7 +32,7 @@ export function selectAssignmentRoles(rows, ids) {
     .map((row) => ({ ...row }))
   for (const id of selected)
     if (!result.some((row) => Number(row.role_id) === id))
-      result.push({ role_id: id, factory_id: null })
+      result.push({ ...(!result.length ? rows.find(row => !row.role_id && row.position_id) : {}), role_id: id, factory_id: null })
   return result
 }
 
@@ -43,7 +44,7 @@ export function selectAssignmentWorkshops(rows, roleId, ids) {
     .map((row) => ({ ...row }))
   for (const id of selected)
     if (!replacements.some((row) => Number(row.factory_id) === id))
-      replacements.push({ role_id: Number(roleId), factory_id: id })
+      replacements.push({ ...(!replacements.length ? existing.find(row => !row.factory_id && row.position_id) : {}), role_id: Number(roleId), factory_id: id })
   if (!replacements.length)
     replacements.push({ role_id: Number(roleId), factory_id: null })
   let inserted = false

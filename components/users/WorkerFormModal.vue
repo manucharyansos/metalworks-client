@@ -47,7 +47,7 @@
           </div>
 
           <p class="text-sm font-semibold">{{ $auth.user?.company?.name }}</p>
-          <StaffAssignmentsEditor :value="assignments" :roles="allowedRoles" :factories="factories" :role-names="t.roles" :disabled="submitting || Boolean(worker && worker.is_platform_admin)" :id-prefix="'worker-source-' + currentCompanyId" @input="setAssignments" />
+          <StaffAssignmentsEditor :value="assignments" :roles="allowedRoles" :positions="positions" :factories="factories" :role-names="t.roles" :disabled="submitting || Boolean(worker && worker.is_platform_admin)" :id-prefix="'worker-source-' + currentCompanyId" @input="setAssignments" />
           <p v-if="!canEditAccount" class="text-xs text-slate-500">{{ companyText.shared }}</p>
           <CompanyAccessEditor v-if="canManageCompanies && !(worker && worker.is_platform_admin)" v-model="companyAccess" :companies="companies" :roles="allowedRoles" :current-company-id="currentCompanyId" :role-names="t.roles" :position-label="t.position" :workshop-label="t.factory" :default-assignments="assignments" :disabled="submitting" />
           <label v-if="!isEdit && $auth.user?.is_platform_admin" class="flex items-center gap-2 text-sm">
@@ -110,6 +110,7 @@ export default {
   props: {
     visible: { type: Boolean, default: false },
     worker: { type: Object, default: null },
+    positions: { type: Array, default: () => [] },
     roles: { type: Array, default: () => [] },
     factories: { type: Array, default: () => [] },
     submitting: { type: Boolean, default: false },

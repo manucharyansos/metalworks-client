@@ -14,7 +14,7 @@
           <h3 class="break-words text-sm font-bold">{{ company.name }}</h3>
           <p v-if="company.read_only" class="mt-2 text-xs leading-5 text-slate-500">{{ isClient ? copy.protectedEmployee : copy.protected }}</p>
           <p v-else-if="String(company.id) === String(currentCompanyId)" class="mt-2 text-xs text-slate-500">{{ copy.current }}</p>
-          <StaffAssignmentsEditor v-if="!isClient && !company.read_only" class="mt-4" :value="assignmentRows(row(company.id).assignments, row(company.id).role_id, row(company.id).factory_id)" :roles="roles" :factories="company.factories" :role-names="copy.roles" :disabled="busy" :id-prefix="'company-' + company.id" @input="setAssignments(company.id, $event)" />
+          <StaffAssignmentsEditor v-if="!isClient && !company.read_only" class="mt-4" :value="assignmentRows(row(company.id).assignments, row(company.id).role_id, row(company.id).factory_id)" :roles="roles" :positions="company.positions" :factories="company.factories" :role-names="copy.roles" :disabled="busy" :id-prefix="'company-' + company.id" @input="setAssignments(company.id, $event)" />
           <p v-if="errors[company.id]" class="mt-2 text-xs text-rose-600" role="alert">{{ errors[company.id] }}</p>
         </fieldset>
         <p v-if="saveError" class="text-sm text-rose-600" role="alert">{{ saveError }}</p>

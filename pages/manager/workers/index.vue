@@ -72,7 +72,7 @@
       </div>
     </div>
 
-    <WorkerFormModal v-if="$canAny(['workers.create','workers.update'])" :visible="isFormOpen" :worker="selectedWorker" :roles="formRoles" :factories="formFactories" :companies="formCompanies" :can-manage-companies="canManageCompanies" :submitting="submitting" @close="closeForm" @submit="handleSubmit" />
+    <WorkerFormModal v-if="$canAny(['workers.create','workers.update'])" :visible="isFormOpen" :worker="selectedWorker" :roles="formRoles" :positions="formPositions" :factories="formFactories" :companies="formCompanies" :can-manage-companies="canManageCompanies" :submitting="submitting" @close="closeForm" @submit="handleSubmit" />
 
     <StaffAssignmentsModal v-if="assignmentTarget" :user="assignmentTarget" @close="assignmentTarget = null" @saved="loadWorkers" />
     <CompanyMembershipModal v-if="accessTarget" :current-assignments-edited-separately="canEditWorker(accessTarget)" :user="accessTarget" @close="accessTarget = null" @saved="loadWorkers" />
@@ -98,7 +98,7 @@ export default {
   middleware: ['role-guard'],
   meta: { role: 'manager' },
   data() {
-    return { loading: false, workers: [], formRoles: [], formFactories: [], formCompanies: [], canManageCompanies: false, formOptionsLoaded: false, searchQuery: '', isFormOpen: false, selectedWorker: null, submitting: false, confirmDelete: null, accessTarget: null, assignmentTarget: null }
+    return { loading: false, workers: [], formRoles: [], formPositions: [], formFactories: [], formCompanies: [], canManageCompanies: false, searchQuery: '', isFormOpen: false, selectedWorker: null, submitting: false, confirmDelete: null, accessTarget: null, assignmentTarget: null }
   },
   computed: {
     staffCopy() { return staffAccessCopy(this.$i18n?.locale) },
@@ -110,7 +110,7 @@ export default {
       return this.workers.filter((u) => [u.name, u.email, u?.worker?.phone, this.workshopLabels(u), this.positionLabels(u)].some((value) => String(value || '').toLowerCase().includes(q)))
     },
     factoryAssignedCount() { return this.workers.filter((u) => Boolean(this.workshopLabels(u))).length },
-    rolesInUse() { return new Set(this.workers.flatMap(u => u.assignments?.length ? u.assignments.map(row => row.role?.name) : [u.role]).filter(Boolean)).size },
+    rolesInUse() { return new Set(this.workers.flatMap(u => u.assignments?.length ? u.assignments.map(row => row.position_id ? 'p-' + row.position_id : row.role?.name) : [u.role]).filter(Boolean)).size },
   },
   watch: {
     '$route.query.create'() { this.openFromQuery() },
@@ -122,7 +122,7 @@ export default {
   },
   methods: {
     canEditWorker(user) { return !user.is_platform_admin && (this.$auth.user?.is_platform_admin || !(user.assignments || []).some(row => row.role?.name === 'admin') && user.role !== 'admin') },
-    positionLabels(user) { return user.assignments?.length ? [...new Set(user.assignments.map(row => this.roleLabel(row.role?.name)))].join(', ') : this.roleLabel(user.role) },
+    positionLabels(user) { return user.assignments?.length ? [...new Set(user.assignments.map(row => row.position?.name || this.roleLabel(row.role?.name)))].join(', ') : this.roleLabel(user.role) },
     workshopLabels(user) { return user.assignments?.length ? [...new Set(user.assignments.map(row => row.factory?.name).filter(Boolean))].join(', ') : user.factory },
     initials(name) { return String(name || '?').split(/\s+/).slice(0, 2).map((part) => part.charAt(0).toUpperCase()).join('') },
     roleLabel(role) { return this.companyAccessCopy.roles[role] || ROLE_LABELS[role] || role || '—' },
@@ -138,14 +138,13 @@ export default {
       } finally { this.loading = false }
     },
     async ensureFormOptions() {
-      if (this.formOptionsLoaded) return true
       try {
         const data = await this.$axios.$get('/api/staff/worker-options')
         this.formRoles = Array.isArray(data?.roles) ? data.roles : []
         this.formFactories = Array.isArray(data?.factories) ? data.factories : []
         this.formCompanies = Array.isArray(data?.companies) ? data.companies : []
         this.canManageCompanies = Boolean(data?.can_manage_companies)
-        this.formOptionsLoaded = true
+        this.formPositions = data.positions || []
         return true
       } catch (e) {
         this.$notify?.({ type: 'error', text: e.response?.data?.message || 'Չհաջողվեց բեռնել աշխատակցի ձևի տվյալները' })

@@ -173,3 +173,19 @@ test('company access keeps current membership selected while its separate assign
   vm.currentAssignmentsEditedSeparately = false
   assert.equal(vm.selectedCompanies.length, 2)
 })
+
+test('selecting a chart position carries its access and survives assignment serialization', async () => {
+  const editor = await component('components/users/StaffAssignmentsEditor.vue')
+  const { assignmentRows, selectAssignmentRoles, selectAssignmentWorkshops } = await load('utils/staff-assignments.js')
+  const { changedCompanyAccess } = await load('utils/membership-copy.js')
+  const vm = { positions: [{ id: 30, role_id: 2, factory_id: 10 }, { id: 31 }], value: [], $emit(_, rows) { this.value = rows } }
+  editor.methods.setPosition.call(vm, 0, '30')
+  const assigned = [{ role_id: 2, factory_id: 10, position_id: 30 }]
+  assert.deepEqual(assignmentRows(vm.value), assigned)
+  const company = { company_id: 1, enabled: true, assignments: assigned }
+  const updated = [{ ...assigned[0], position_id: 31 }]
+  assert.deepEqual(changedCompanyAccess([{ ...company, assignments: updated }], [company])[0].assignments, updated)
+  vm.value = []
+  editor.methods.setPosition.call(vm, 0, '31')
+  assert.deepEqual(selectAssignmentWorkshops(selectAssignmentRoles(vm.value, [2]), 2, [10]), updated)
+})
