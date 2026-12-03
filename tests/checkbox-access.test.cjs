@@ -189,3 +189,13 @@ test('selecting a chart position carries its access and survives assignment seri
   editor.methods.setPosition.call(vm, 0, '31')
   assert.deepEqual(selectAssignmentWorkshops(selectAssignmentRoles(vm.value, [2]), 2, [10]), updated)
 })
+
+test('the position picker shows names once and distinguishes existing access outside the chart', async () => {
+  const editor = await component('components/users/StaffAssignmentsEditor.vue')
+  const position = { id: 40, name: 'Designer', role_id: 1, factory_id: null }
+  const vm = vmFor(editor, { positions: [position], roles, factories, roleNames: { engineer: 'Engineer' }, value: [], $i18n: { locale: 'en' } })
+  assert.equal(vm.positionOptions[1].label, 'Designer')
+  assert.equal(vm.currentPositionLabel({ role_id: 1, position_id: 40 }), 'Designer')
+  assert.equal(vm.currentPositionLabel({ role_id: 1 }), 'Engineer (Outside the org chart)')
+  assert.equal(vm.currentPositionLabel({}), vm.chart.choosePosition)
+})

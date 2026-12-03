@@ -3,6 +3,7 @@
 
 export const orgChartCopy = {
   hy: {
+    outsideChart: 'Կառուցվածքին կցված չէ',
     title: 'Կառուցվածք',
     help: 'Ընկերության հաստիքները և նրանց ենթակա հաստիքները։ Յուրաքանչյուր հաստիք իր աշխատակիցներին տալիս է մուտքի մակարդակ, իսկ արտադրական հաստիքները՝ նաև արտադրամաս։',
     addTop: 'Նոր հաստիք',
@@ -62,6 +63,7 @@ export const orgChartCopy = {
     people: 'աշխատակից',
   },
   ru: {
+    outsideChart: 'Вне структуры',
     title: 'Оргструктура',
     help: 'Должности компании и подчинённые им должности. Каждая должность даёт своим сотрудникам уровень доступа, а производственные — ещё и цех.',
     addTop: 'Новая должность',
@@ -121,6 +123,7 @@ export const orgChartCopy = {
     people: 'сотр.',
   },
   en: {
+    outsideChart: 'Outside the org chart',
     title: 'Org chart',
     help: 'The company’s positions and the positions under them. Each position gives its employees an access level, and production positions also a workshop.',
     addTop: 'New position',
