@@ -17,6 +17,12 @@ const apiBaseURL = isProduction
     : configuredApiBaseURL
   : configuredApiBaseURL || 'http://localhost:8000'
 
+const routerBase = process.env.NUXT_ROUTER_BASE || (isProduction ? '/work/' : '/')
+const escapedBase = routerBase.replace(/[/]$/, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+// Let the browser follow the static host's registration-directory redirect.
+const pagesURLPattern = '^https?://[^/]+'
+  + escapedBase + '/(?!(?:(?:hy|ru|en)/)?register(?:/|[?#]|$))'
+
 export default {
   ssr: false,
   head: {
@@ -50,7 +56,7 @@ export default {
 
   css: ['~/assets/css/main.css', 'leaflet/dist/leaflet.css'],
   router: {
-    base: process.env.NUXT_ROUTER_BASE || (isProduction ? '/work/' : '/'),
+    base: routerBase,
     middleware: ['roleRedirect', 'permission-guard'],
   },
 
@@ -186,6 +192,7 @@ export default {
       lang: 'hy',
     },
     workbox: {
+      pagesURLPattern,
       cleanupOutdatedCaches: true,
       clientsClaim: true,
       skipWaiting: true,

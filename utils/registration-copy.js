@@ -1,7 +1,7 @@
 const copy = {
   hy: {
     title: 'Գրանցման հարցում',
-    intro: 'Ուղարկեք հարցում․ մենեջերի հաստատումից հետո կստեղծվի ձեր հաշիվը։',
+    intro: 'Ուղարկեք ընտրված ընկերության մուտքի հարցում։',
     employee: 'Գրանցվել որպես ընկերության աշխատակից',
     client: 'Պատվիրատու',
     staff: 'Աշխատակից',
@@ -22,7 +22,7 @@ const copy = {
     sending: 'Ուղարկվում է…',
     accepted: 'Ձեր հարցումն ընդունված է։',
     acceptedHint:
-      'Հաշիվը կստեղծվի մենեջերի հաստատումից հետո։ Դրանից հետո կարող եք մուտք գործել ձեր նշած էլ․ փոստով և գաղտնաբառով։',
+      'Հաստատումից հետո նամակ կստանաք։ Մուտք գործեք նույն էլ․ փոստով և գաղտնաբառով։',
     login: 'Մուտք գործել',
     existing: 'Արդեն ունե՞ք հաշիվ։',
     sharedHint:
@@ -84,7 +84,7 @@ const copy = {
   },
   ru: {
     title: 'Заявка на регистрацию',
-    intro: 'Отправьте заявку. Менеджер подтвердит её и создаст ваш аккаунт.',
+    intro: 'Отправьте заявку на доступ к выбранной компании.',
     employee: 'Зарегистрироваться как сотрудник компании',
     client: 'Заказчик',
     staff: 'Сотрудник',
@@ -105,7 +105,7 @@ const copy = {
     sending: 'Отправляем…',
     accepted: 'Ваша заявка принята.',
     acceptedHint:
-      'Аккаунт появится после подтверждения менеджером. Затем вы сможете войти с указанными почтой и паролем.',
+      'После одобрения вы получите письмо. Для входа используйте те же почту и пароль.',
     login: 'Войти',
     existing: 'Уже есть аккаунт?',
     sharedHint:
@@ -165,8 +165,7 @@ const copy = {
   },
   en: {
     title: 'Registration request',
-    intro:
-      'Send a request. Your account will be created after the manager approves it.',
+    intro: 'Request access to the selected company.',
     employee: 'Register as a company employee',
     client: 'Customer',
     staff: 'Employee',
@@ -187,7 +186,7 @@ const copy = {
     sending: 'Sending…',
     accepted: 'Your request has been accepted.',
     acceptedHint:
-      'Your account will be created after manager approval. You can then sign in with the email and password you provided.',
+      'After approval, you will receive an email. Sign in with the same email and password.',
     login: 'Sign in',
     existing: 'Already have an account?',
     sharedHint:
