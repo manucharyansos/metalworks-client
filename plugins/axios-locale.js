@@ -8,16 +8,14 @@ export default function ({ $axios, app, req }) {
       : app.$cookies
       ? app.$cookies.get('i18n_redirected')
       : null
-    const loc = fromI18n || fromCookie || 'hy'
+    const loc = String(fromI18n || fromCookie || 'hy').toLowerCase().split('-')[0]
     return ['hy', 'ru', 'en'].includes(loc) ? loc : 'hy'
   }
 
-  const set = () => {
-    const loc = readLocale()
-    $axios.setHeader('X-Locale', loc)
-    if ($axios.setQueryParams) $axios.setQueryParams({ locale: loc })
-  }
-
-  set()
-  $axios.onRequest(set)
+  $axios.setHeader('X-Locale', readLocale())
+  $axios.onRequest((config) => {
+    config.headers = config.headers || {}
+    config.headers['X-Locale'] = readLocale()
+    return config
+  })
 }

@@ -133,3 +133,16 @@ test('public application endpoints cannot carry a stale company header; reviews 
   for (const url of ['/api/register', '/api/register/', '/api/registration/companies', '/api/registration/companies?locale=ru']) assert.equal(isCompanyRequest(url), false)
   for (const url of ['/api/registration-requests', '/api/registration-requests/options', '/api/registration-requests/12/approve']) assert.equal(isCompanyRequest(url), true)
 })
+
+test('each outgoing request uses the current interface language after a switch', async () => {
+  const install = (await load('plugins/axios-locale.js')).default
+  const app = { i18n: { locale: 'hy' } }
+  let intercept
+  install({ app, $axios: { setHeader() {}, onRequest(fn) { intercept = fn } } })
+  for (const locale of ['hy', 'ru-RU', 'en', 'hy']) {
+    app.i18n.locale = locale
+    const request = intercept({ headers: { Authorization: 'test' } })
+    assert.equal(request.headers['X-Locale'], locale.split('-')[0])
+    assert.equal(request.headers.Authorization, 'test')
+  }
+})

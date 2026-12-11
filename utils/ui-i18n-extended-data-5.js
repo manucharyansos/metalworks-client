@@ -1,6 +1,8 @@
 // Armenian messages returned by metalworks-server (validation errors,
 // confirmations and task history). Each row is [hy, ru, en].
 export default [
+  ["Ցանցային սխալ", "Ошибка сети", "Network Error"],
+  ["Չհաջողվեց կապ հաստատել սերվերի հետ", "Не удалось подключиться к серверу", "Failed to fetch"],
 ['Activity log migration-ը դեռ կիրառված չէ։', 'Миграция журнала активности ещё не применена.', 'The activity log migration has not been applied yet.'],
 ['Աշխատակիցը հաջողությամբ նշանակվեց։', 'Сотрудник успешно назначен.', 'The employee was assigned.'],
 ['Աշխատանքը վերադարձվեց չնշանակված վիճակի։', 'Работа снова не назначена.', 'The job is unassigned again.'],
